@@ -32,7 +32,8 @@ _(No authection is required as of now. However, in the future, JWT will be imple
 
 ### GET /submissions
 
-Returns all wait-time submissions in the database. Note: This method will be deleted in a future release if not needed!.
+Returns all wait-time submissions in the database. 
+> Note: This method will be deleted in a future release if not needed!.
 
 #### Request
 
