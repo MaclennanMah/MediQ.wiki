@@ -30,9 +30,17 @@ _(No authection is required as of now. However, in the future, JWT will be imple
 
 ## Endpoints
 
-### GET /submissions
+### 1. List All Submissions - GET /submissions
 
 This method returns all wait-time submissions from the database. Note: This method will be deleted in a future release if not needed!.
+
+#### Request
+
+| Parameter | In    | Type   | Required | Description              |
+|-----------|-------|--------|----------|--------------------------|
+| None      | —     | —      | —        | —                        |
+
+**This route requires no request parameters.**
 
 #### Response `200 OK`
 ```json
