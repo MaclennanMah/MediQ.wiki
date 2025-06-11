@@ -47,9 +47,7 @@ _No parameters._
     "waitTime": 40,
     "submittedBy": "organization",
     "ipAddress": "192.0.2.123",
-    "submissionDate": "2025-06-10T12:00:00.000Z",
-    "createdAt": "2025-06-10T12:00:00.000Z",
-    "updatedAt": "2025-06-10T12:00:00.000Z"
+    "submissionDateTimeStamp": "2025-06-10T12:00:00.000Z"
   },
   {
     "_id": "6848c3c69c51e20b0cca2884",
@@ -57,9 +55,7 @@ _No parameters._
     "waitTime": 60,
     "submittedBy": "user",
     "ipAddress": "192.0.2.123",
-    "submissionDate": "2025-06-11T12:00:00.000Z",
-    "createdAt": "2025-06-11T12:00:00.000Z",
-    "updatedAt": "2025-06-11T12:00:00.000Z"
+    "submissionDateTimeStamp": "2025-06-11T12:00:00.000Z"
   }
 ]
 ```
@@ -84,18 +80,16 @@ Returns the **most recent** submission **reported by the organization** for the 
 | orgID  | path | string | yes      | MongoDB ObjectId of the organization |
 
 #### Response \`200 OK\`
-\`\`\`json
+```json
 {
   "_id": "656800a15c4f33a9e3a1b2c4",
   "organizationId": "683caa30faabf669718f11ee",
   "waitTime": 40,
   "submittedBy": "organization",
   "ipAddress": "192.0.2.123",
-  "submissionDate": "2025-06-10T12:00:00.000Z",
-  "createdAt": "2025-06-10T12:00:00.000Z",
-  "updatedAt": "2025-06-10T12:00:00.000Z"
+  "submissionDateTimeStamp": "2025-06-10T12:00:00.000Z"
 }
-\`\`\`
+```
 
 #### Errors
 
@@ -118,18 +112,16 @@ Returns the **most recent** submission **reported by a user** for the specified 
 | orgID  | path | string | yes      | MongoDB ObjectId of the organization |
 
 #### Response \`200 OK\`
-\`\`\`json
+```json
 {
   "_id": "6848c3c69c51e20b0cca2884",
   "organizationId": "683caa30faabf669718f11ee",
   "waitTime": 60,
   "submittedBy": "user",
   "ipAddress": "192.0.2.123",
-  "submissionDate": "2025-06-11T12:00:00.000Z",
-  "createdAt": "2025-06-11T12:00:00.000Z",
-  "updatedAt": "2025-06-11T12:00:00.000Z"
+  "submissionDateTimeStamp": "2025-06-11T12:00:00.000Z"
 }
-\`\`\`
+```
 
 #### Errors
 
@@ -153,22 +145,22 @@ Adds a new **organization-reported** wait-time submission for the specified \`or
 
 #### Request Body
 
-\`\`\`json
+```json
 {
   "waitTime": 45
 }
-\`\`\`
+```
 
 | Field     | Type   | Required | Description                             |
 | --------- | ------ | -------- | --------------------------------------- |
 | waitTime  | number | yes      | Non-negative minutes of estimated wait  |
 
 #### Response \`201 Created\`
-\`\`\`json
+```json
 {
   "message": "Successfully added the wait time submission: { …submission object… }"
 }
-\`\`\`
+```
 
 #### Errors
 
@@ -192,22 +184,22 @@ Adds a new **user-reported** wait-time submission for the specified \`orgID\`.
 
 #### Request Body
 
-\`\`\`json
+```json
 {
   "waitTime": 30
 }
-\`\`\`
+```
 
 | Field     | Type   | Required | Description                             |
 | --------- | ------ | -------- | --------------------------------------- |
 | waitTime  | number | yes      | Non-negative minutes of estimated wait  |
 
 #### Response \`201 Created\`
-\`\`\`json
+```json
 {
   "message": "Successfully added the user wait time submission: { …submission object… }"
 }
-\`\`\`
+```
 
 #### Errors
 
