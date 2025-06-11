@@ -30,3 +30,30 @@ _(No authection is required as of now. However, in the future, JWT will be imple
 
 ---
 
+## Endpoints
+
+### GET /submissions
+
+This method returns all wait-time submissions from the database. Note: This method will be deleted in a future release if not needed!.
+
+#### Response `200 OK`
+```json
+[
+{
+"_id": "656800a15c4f33a9e3a1b2c4",
+"organizationId": "683caa30faabf669718f11ee",
+"waitTime": 42,
+"submittedBy": "organization",
+"ipAddress": "192.0.2.123",
+"submissionDateTimeStamp": "2025-06-10T12:00:00.000Z"
+},
+{
+"_id": "6848c3c69c51e20b0cca2884",
+"organizationId": "683caa30faabf669718f11ee",
+"waitTime": 42,
+"submittedBy": "patient",
+"ipAddress": "192.0.2.123",
+"submissionDateTimeStamp": "2025-06-11T12:00:00.000Z"
+},
+...
+]
