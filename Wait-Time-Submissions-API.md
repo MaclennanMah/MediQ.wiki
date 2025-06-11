@@ -38,6 +38,7 @@ This method returns all wait-time submissions from the database. Note: This meth
 
 #### Response `200 OK`
 ```json
+
 [
 {
 "_id": "656800a15c4f33a9e3a1b2c4",
@@ -55,5 +56,3 @@ This method returns all wait-time submissions from the database. Note: This meth
 "ipAddress": "192.0.2.123",
 "submissionDateTimeStamp": "2025-06-11T12:00:00.000Z"
 },
-...
-]
