@@ -41,7 +41,7 @@ This method returns all wait-time submissions from the database. Note: This meth
 {
 "_id": "656800a15c4f33a9e3a1b2c4",
 "organizationId": "683caa30faabf669718f11ee",
-"waitTime": 42,
+"waitTime": 40,
 "submittedBy": "organization",
 "ipAddress": "192.0.2.123",
 "submissionDateTimeStamp": "2025-06-10T12:00:00.000Z"
@@ -49,7 +49,7 @@ This method returns all wait-time submissions from the database. Note: This meth
 {
 "_id": "6848c3c69c51e20b0cca2884",
 "organizationId": "683caa30faabf669718f11ee",
-"waitTime": 42,
+"waitTime": 60,
 "submittedBy": "patient",
 "ipAddress": "192.0.2.123",
 "submissionDateTimeStamp": "2025-06-11T12:00:00.000Z"
