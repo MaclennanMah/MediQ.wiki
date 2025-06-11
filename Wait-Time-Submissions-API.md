@@ -62,6 +62,7 @@ _No parameters._
     "updatedAt": "2025-06-11T12:00:00.000Z"
   }
 ]
+```
 
 #### Errors
 
