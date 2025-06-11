@@ -7,7 +7,7 @@ This API manages the wait-time submissions for both healthcare organizations and
 1. [Base URL](#base-url)  
 2. [Authentication](#authentication)  
 3. [Endpoints](#endpoints)  
-   - [List All](#get-submissions)  
+   - [List All Submissions](#get-submissions)  
    - [List Patient](#get-submissionspatient)  
    - [List Organization](#get-submissionsorganization)  
    - [Latest Organization](#get-submissionslatestorganizationorgid)  
