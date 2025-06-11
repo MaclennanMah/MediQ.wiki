@@ -21,12 +21,12 @@ This API manages the wait-time submissions for both healthcare organizations and
 
 The base URL has not been selected as of yet. Please run the server locally and access it via localhost for all endpoints above.
 
---
+---
 
 ## Authentication
 
 `Bearer <token>`
 _(No authection is required as of now. However, in the future, JWT will be implemented.)_
 
---
+---
 
