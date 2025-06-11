@@ -8,8 +8,6 @@ This API manages the wait-time submissions for both healthcare organizations and
 2. [Authentication](#authentication)  
 3. [Endpoints](#endpoints)  
    - [List All Submissions](#get-submissions)  
-   - [List Patient](#get-submissionspatient)  
-   - [List Organization](#get-submissionsorganization)  
    - [Latest Organization](#get-submissionslatestorganizationorgid)  
    - [Latest Patient](#get-submissionslatestpatientorgid)  
    - [Create Org](#post-submissionsorganizationorgid)  
@@ -56,3 +54,4 @@ This method returns all wait-time submissions from the database. Note: This meth
 "ipAddress": "192.0.2.123",
 "submissionDateTimeStamp": "2025-06-11T12:00:00.000Z"
 },
+]
