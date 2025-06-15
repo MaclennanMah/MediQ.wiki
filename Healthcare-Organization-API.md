@@ -7,7 +7,7 @@ This API manages the healthcare organizations data. The API allows for healthcar
 1. [Base URL](#base-url)  
 2. [Authentication](#authentication)  
 3. [Endpoints](#endpoints)  
-   - [List All Healthcare Organization](#get-organizations)  
+   - [List All Healthcare Organizations](#get-organizations)  
    - [Get an Organization](#get-an-organization)  
    - [Update an Organization](#update-an-organization)     
 
