@@ -1,0 +1,151 @@
+# Organization API
+
+This API manages the healthcare organizations data. The API allows for healthcare organization querying, inserting new organizations, and updating organizational data.
+
+## Table of Contents
+
+1. [Base URL](#base-url)  
+2. [Authentication](#authentication)  
+3. [Endpoints](#endpoints)  
+   - [List All Healthcare Organization](#get-organizations)  
+   - [Get an Organization](#get-an-organization)  
+   - [Update an Organization](#update-an-organization)     
+
+---
+
+## Base URL
+
+The base URL has not been selected as of yet. Please run the server locally and access it via localhost for all endpoints above.
+
+---
+
+## Authentication
+
+Most routes are protected using an authorization header. Please see each route for more information on its authorization.
+
+---
+
+## Endpoints
+
+### GET /organizations
+
+Returns all organizations in the database. 
+> Note: This method will be deleted in a future release if not needed!.
+
+#### Request
+
+_No parameters._
+
+#### Response `200 OK`
+```json
+[
+  {
+    "_id": "683caa9ffaabf669718f11f0",
+    "organizationName": "Downtown Walk-In Clinic",
+    "address": "456 King St W, Toronto, ON",
+    "phoneNumber": "647-555-6789",
+    "organizationType": "Clinic",
+    "createdAt": "2023-11-08T15:30:00.000Z",
+    "updatedAt": "2023-11-08T15:30:00.000Z"
+  },
+  {
+    "_id": "683caa30faabf669718f11ee",
+    "organizationName": "St. Mary’s Hospital",
+    "address": "123 Main St, Toronto, ON",
+    "phoneNumber": "416-555-1234",
+    "organizationType": "Hospital",
+    "createdAt": "2023-11-08T14:00:00Z",
+    "updatedAt": "2023-11-08T14:00:00Z"
+  }
+]
+```
+
+#### Errors
+
+| Status | Description                |
+| ------ | -------------------------- |
+| 500    | Could not fetch organizations |
+
+---
+
+### GET /organizations/:orgID
+
+Returns the organization data for the specified \`orgID\`.
+
+
+#### Path Parameters
+
+| Name   | In   | Type   | Required | Description                          |
+| ------ | ---- | ------ | -------- | ------------------------------------ |
+| orgID  | path | string | yes      | MongoDB ObjectId of the organization |
+
+#### Response \`200 OK\`
+```json
+{
+  "_id": "683caa30faabf669718f11ee",
+  "organizationName": "St. Mary’s Hospital",
+  "address": "123 Main St, Toronto, ON",
+  "phoneNumber": "416-555-1234",
+  "organizationType": "Hospital",
+  "createdAt": "2023-11-08T14:00:00Z",
+  "updatedAt": "2023-11-08T14:00:00Z"
+}
+```
+
+#### Errors
+
+| Status | Description                                       |
+| ------ | ------------------------------------------------- |
+| 400    | Invalid \`orgID\` format                          |
+| 404    | No organization  found                            |
+| 500    | Could not fetch organization                      |
+
+---
+
+
+### POST /organizations
+
+Adds a new healthcare organization to the database.  
+This route **requires an Authorization header** containing a valid Bearer token.
+
+#### Headers
+
+| Header        | Value                      | Required | Description                                 |
+| ------------- | -------------------------- | -------- | ------------------------------------------- |
+| Authorization | `Bearer YOUR_SECRET_TOKEN` | Yes      | Token used to authorize access to this route |
+
+#### Request Body
+
+```json
+{
+  "organizationName": "Scarborough Urgent Care",
+  "address": "789 Lawrence Ave E, Toronto, ON",
+  "phoneNumber": "416-555-7890",
+  "organizationType": "Hospital"
+}
+```
+
+| Field            | Type   | Required | Description                                            |
+| ---------------- | ------ | -------- | ------------------------------------------------------ |
+| organizationName | string | yes      | Name of the healthcare organization                    |
+| address          | string | yes      | Physical address of the organization                   |
+| phoneNumber      | string | no       | Contact number (optional, defaults to null if missing) |
+| organizationType | string | yes      | Must be either `"Hospital"` or `"Walk-In Clinic"`      |
+
+#### Response `201 Created`
+
+```json
+{
+  "message": "Successfully created new organization"
+}
+```
+
+#### Errors
+
+| Status | Description                              |
+| ------ | ---------------------------------------- |
+| 400    | Validation error in input fields         |
+| 401    | Missing or invalid Authorization header  |
+| 500    | Internal server error                    |
+
+---
