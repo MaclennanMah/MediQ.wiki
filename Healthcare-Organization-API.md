@@ -150,3 +150,67 @@ This route **requires an Authorization header** containing a valid Bearer token.
 | 500    | Internal server error                    |
 
 ---
+
+
+### PUT /organizations/:orgID
+
+Updates an existing healthcare organization using its unique `orgID`.  
+This route **requires an Authorization header** containing a valid Bearer token.
+
+#### Headers
+
+| Header        | Value                      | Required | Description                                 |
+| ------------- | -------------------------- | -------- | ------------------------------------------- |
+| Authorization | `Bearer YOUR_SECRET_TOKEN` | Yes      | Token used to authorize access to this route |
+
+#### Path Parameters
+
+| Name   | In   | Type   | Required | Description                          |
+| ------ | ---- | ------ | -------- | ------------------------------------ |
+| orgID  | path | string | yes      | MongoDB ObjectId of the organization |
+
+#### Request Body
+
+```json
+{
+  "organizationName": "Updated Name",
+  "address": "999 Updated St, Toronto, ON",
+  "phoneNumber": "647-999-1234",
+  "organizationType": "Hospital"
+}
+```
+
+| Field            | Type   | Required | Description                                            |
+| ---------------- | ------ | -------- | ------------------------------------------------------ |
+| organizationName | string | no       | Name of the healthcare organization                    |
+| address          | string | no       | Physical address of the organization                   |
+| phoneNumber      | string | no       | Contact number (optional)                              |
+| organizationType | string | no       | Must be either `"Hospital"` or `"Walk-In Clinic"`      |
+
+#### Response `200 OK`
+
+```json
+{
+  "message": "Organization successfully updated",
+  "data": {
+    "_id": "683caa30faabf669718f11ee",
+    "organizationName": "Updated Name",
+    "address": "999 Updated St, Toronto, ON",
+    "phoneNumber": "647-999-1234",
+    "organizationType": "Hospital",
+    "createdAt": "2023-11-08T14:00:00Z",
+    "updatedAt": "2023-11-09T12:30:00Z"
+  }
+}
+```
+
+#### Errors
+
+| Status | Description                              |
+| ------ | ---------------------------------------- |
+| 400    | Invalid `orgID` format or validation error |
+| 401    | Missing or invalid Authorization header  |
+| 404    | Organization not found                   |
+| 500    | Internal server error                    |
+
+
