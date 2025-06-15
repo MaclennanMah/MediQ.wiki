@@ -7,9 +7,10 @@ This API manages the healthcare organizations data. The API allows for healthcar
 1. [Base URL](#base-url)  
 2. [Authentication](#authentication)  
 3. [Endpoints](#endpoints)  
-   - [List All Healthcare Organizations](#get-organizations)  
+   - [List All Healthcare Organization](#get-organizations)  
    - [Get an Organization](#get-an-organization)  
-   - [Create an Organization](#create-an-organization)     
+   - [Create a New Organization](#post-organizations)  
+   - [Update an Organization](#update-an-organization)
 
 ---
 
@@ -70,7 +71,7 @@ _No parameters._
 
 ### GET /organizations/:orgID
 
-Returns the organization data for the specified \`orgID\`.
+Returns the organization data for the specified `orgID`.
 
 
 #### Path Parameters
