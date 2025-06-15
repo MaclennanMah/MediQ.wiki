@@ -9,7 +9,7 @@ This API manages the healthcare organizations data. The API allows for healthcar
 3. [Endpoints](#endpoints)  
    - [List All Healthcare Organizations](#get-organizations)  
    - [Get an Organization](#get-an-organization)  
-   - [Update an Organization](#update-an-organization)     
+   - [Create an Organization](#create-an-organization)     
 
 ---
 
