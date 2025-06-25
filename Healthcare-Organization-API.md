@@ -46,6 +46,7 @@ _No parameters._
     "address": "456 King St W, Toronto, ON",
     "phoneNumber": "647-555-6789",
     "organizationType": "Clinic",
+    "estimatedWaitTime": 60,
     "createdAt": "2023-11-08T15:30:00.000Z",
     "updatedAt": "2023-11-08T15:30:00.000Z"
   },
@@ -55,6 +56,7 @@ _No parameters._
     "address": "123 Main St, Toronto, ON",
     "phoneNumber": "416-555-1234",
     "organizationType": "Hospital",
+    "estimatedWaitTime": 45,
     "createdAt": "2023-11-08T14:00:00Z",
     "updatedAt": "2023-11-08T14:00:00Z"
   }
@@ -88,6 +90,7 @@ Returns the organization data for the specified `orgID`.
   "address": "123 Main St, Toronto, ON",
   "phoneNumber": "416-555-1234",
   "organizationType": "Hospital",
+  "estimatedWaitTime": 60,
   "createdAt": "2023-11-08T14:00:00Z",
   "updatedAt": "2023-11-08T14:00:00Z"
 }
