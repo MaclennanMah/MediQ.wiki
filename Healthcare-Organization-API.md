@@ -217,4 +217,79 @@ This route **requires an Authorization header** containing a valid Bearer token.
 | 404    | Organization not found                   |
 | 500    | Internal server error                    |
 
+### GET /organizations/search/near
 
+**Description**  
+Finds healthcare organizations near a given latitude and longitude. If the optional `max` parameter is omitted, the search radius defaults to 10,000 meters (10 km).
+
+**Endpoint**  
+`GET /organizations/search/near?lat=<latitude>&lng=<longitude>&max=<maxDistance>`
+
+**Query Parameters**
+
+| Parameter | Type    | Required | Default | Description                                                 |
+|-----------|---------|----------|---------|-------------------------------------------------------------|
+| lat       | float   | Yes      | —       | User's current latitude                                     |
+| lng       | float   | Yes      | —       | User's current longitude                                    |
+| max       | integer | No       | 10000   | Maximum search radius in meters (defaults to 10 km)         |
+
+**Response**
+
+- **200 OK**  
+  Returns a JSON array of organizations sorted by ascending distance. Each object includes:
+
+  ```json
+  {
+    "_id": "683caa9ffaabf669718f11f0",
+    "organizationName": "Downtown Walk-In Clinic",
+    "address": "456 King St W, Toronto, ON",
+    "location": {
+      "type": "Point",
+      "coordinates": [-79.386726, 43.645882]
+    },
+    "estimatedWaitTime": 60
+  }
+  ```
+
+- **400 Bad Request**  
+  If `lat` or `lng` is missing or not a valid number:
+
+  ```json
+  { "error": "Invalid lat or lng" }
+  ```
+
+- **500 Internal Server Error**  
+  On unexpected server errors.
+
+**Example Request**
+
+```bash
+curl "http://localhost:4000/organizations/search/near?lat=43.65&lng=-79.38&max=5000"
+```
+
+**Example Response**
+
+```json
+[
+  {
+    "_id": "683caa9ffaabf669718f11f0",
+    "organizationName": "Downtown Walk-In Clinic",
+    "address": "456 King St W, Toronto, ON",
+    "location": {
+      "type": "Point",
+      "coordinates": [-79.386726, 43.645882]
+    },
+    "estimatedWaitTime": 60
+  },
+  {
+    "_id": "683caa30faabf669718f11ee",
+    "organizationName": "St. Mary’s Hospital",
+    "address": "123 Main St, Toronto, ON",
+    "location": {
+      "type": "Point",
+      "coordinates": [-79.387000, 43.642000]
+    },
+    "estimatedWaitTime": 45
+  }
+]
+```
