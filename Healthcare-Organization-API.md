@@ -235,8 +235,9 @@ Finds healthcare organizations near a given latitude and longitude. If the optio
 
 **Response**
 
-- **200 OK**  
-  Returns a JSON array of organizations sorted by ascending distance. Each object includes:
+- **200 OK**
+  Returns a JSON array of organizations sorted by ascending distance. Or returns an empty list if nothing is found. 
+A non empty result is outputted as follows:
 
   ```json
   {
