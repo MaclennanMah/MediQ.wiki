@@ -149,6 +149,7 @@ This route **requires an Authorization header** containing a valid Bearer token.
 | Status | Description                              |
 | ------ | ---------------------------------------- |
 | 400    | Validation error in input fields         |
+| 400    | Unable to geocode address. Invalid address         |
 | 401    | Missing or invalid Authorization header  |
 | 500    | Internal server error                    |
 
